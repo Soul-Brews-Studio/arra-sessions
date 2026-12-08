@@ -68,3 +68,5 @@ just check test
 ```
 
 `just test` runs `bun test --isolate tests/`: hygiene and manifest rules, queries, the write path, the page, a replay of every route and tool against `tests/golden/core.json` (no arra needed), and, through `ARRA_DIR`, the loader contract and `tests/parity.test.ts` (the same cases through arra's real `createApp`). `just record` re-records the goldens from a core that still has the routes.
+
+Versioning: CalVer `yy.m.d-alpha.HMM`, `just calver` to bump.

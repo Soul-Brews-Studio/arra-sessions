@@ -1,6 +1,6 @@
 {
   "name": "sessions",
-  "version": "0.1.0",
+  "version": "26.12.8-alpha.1436",
   "description": "History > Sessions: search and read the recorded Claude and Codex sessions of this machine (the jsonl-lens corpus), see which sessions have a summary, and write one back. Serves /api/lens/* and POST /api/session/:id/summary, the four oracle_session_* tools and the Sessions page.",
   "entry": "./index.ts",
   "sdk": "^0.2.3",
