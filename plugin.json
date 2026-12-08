@@ -1,0 +1,223 @@
+{
+  "name": "sessions",
+  "version": "0.1.0",
+  "description": "History > Sessions: search and read the recorded Claude and Codex sessions of this machine (the jsonl-lens corpus), see which sessions have a summary, and write one back. Serves /api/lens/* and POST /api/session/:id/summary, the four oracle_session_* tools and the Sessions page.",
+  "entry": "./index.ts",
+  "sdk": "^0.2.0",
+  "host": {
+    "needs": [
+      "db",
+      "tenant",
+      "documents.get",
+      "documents.learn"
+    ]
+  },
+  "tier": "standard",
+  "pages": [
+    {
+      "path": "/sessions",
+      "mjs": "sessions.mjs",
+      "kind": "dom"
+    },
+    {
+      "path": "/sessions/:id",
+      "mjs": "sessions.mjs",
+      "kind": "dom"
+    }
+  ],
+  "ui": [],
+  "menu": [
+    {
+      "section": "history",
+      "label": "Sessions",
+      "path": "/sessions",
+      "order": 20
+    }
+  ],
+  "mcpTools": [
+    {
+      "name": "oracle_session_list",
+      "group": "session",
+      "handler": "sessionList",
+      "readOnly": true,
+      "timeoutMs": 10000,
+      "description": "List recorded sessions from the jsonl-lens corpus, newest first, with turn counts. Use to find a session id before reading or searching it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Filter by project, e.g. \"Soul-Brews-Studio/arra-oracle-v3\""
+          },
+          "since": {
+            "type": "string",
+            "description": "ISO timestamp; only sessions modified at or after it"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max sessions (default 40, max 200)",
+            "default": 40
+          }
+        }
+      }
+    },
+    {
+      "name": "oracle_session_get",
+      "group": "session",
+      "handler": "sessionGet",
+      "readOnly": true,
+      "timeoutMs": 10000,
+      "description": "Read the conversation of one session in order, by session id. Returns human/assistant/thinking turns; tool calls are excluded unless includeTools is set.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "Session id from oracle_session_list"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max turns (default 100, max 200)",
+            "default": 100
+          },
+          "offset": {
+            "type": "number",
+            "description": "Skip this many turns — page through a long session",
+            "default": 0
+          },
+          "includeTools": {
+            "type": "boolean",
+            "description": "Include tool calls (default false). Tool calls are 50% of rows but 69% of the text, and are mostly JSON — but they carry exact commands and file paths, so enable this for \"which session ran X\" or \"who touched file Y\" rather than for \"what did we decide\".",
+            "default": false
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      }
+    },
+    {
+      "name": "oracle_session_search",
+      "group": "session",
+      "handler": "sessionSearch",
+      "readOnly": true,
+      "timeoutMs": 25000,
+      "description": "Search what was actually said across all recorded sessions. Answers \"when did we decide X\", \"what did we say about Y\" — questions whose answer lived in a conversation and never became a document. Each hit carries its session id and timestamp.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Text to find in conversation turns"
+          },
+          "project": {
+            "type": "string",
+            "description": "Restrict to one project"
+          },
+          "from": {
+            "type": "string",
+            "description": "ISO timestamp lower bound. NOTE: corpus timestamps are currently shifted +7h and labelled Z (jsonl-lens#1), so absolute windows are offset by that much until the exporter is fixed."
+          },
+          "to": {
+            "type": "string",
+            "description": "ISO timestamp upper bound. Same +7h caveat as `from`."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max hits (default 50, max 200)",
+            "default": 50
+          },
+          "includeTools": {
+            "type": "boolean",
+            "description": "Include tool calls (default false). Tool calls are 50% of rows but 69% of the text, and are mostly JSON — but they carry exact commands and file paths, so enable this for \"which session ran X\" or \"who touched file Y\" rather than for \"what did we decide\".",
+            "default": false
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "oracle_session_summarize",
+      "group": "session",
+      "handler": "sessionSummarize",
+      "readOnly": false,
+      "timeoutMs": 10000,
+      "description": "Write a summary of a session back to the Oracle, so a human can read it in the web UI and search finds it later. Stored as an ordinary document, so it is searchable and supersedable like any other. Read the session first with oracle_session_get.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "The session being summarised, e.g. from oracle_session_list"
+          },
+          "summary": {
+            "type": "string",
+            "description": "The summary text. Write what a person would need to know without reading the session."
+          },
+          "author": {
+            "type": "string",
+            "description": "Who is writing this — your model or agent name, e.g. \"claude-opus-5\". Required, and recorded as a claim: this layer cannot verify caller identity, so an unattributed summary would be worse than an attributed one."
+          }
+        },
+        "required": [
+          "sessionId",
+          "summary",
+          "author"
+        ]
+      }
+    }
+  ],
+  "apiRoutes": [
+    {
+      "path": "/api/lens/status",
+      "methods": [
+        "GET"
+      ],
+      "handler": "lensStatusRoute"
+    },
+    {
+      "path": "/api/lens/sessions",
+      "methods": [
+        "GET"
+      ],
+      "handler": "lensSessionsRoute",
+      "timeoutMs": 10000
+    },
+    {
+      "path": "/api/lens/sessions/:id",
+      "methods": [
+        "GET"
+      ],
+      "handler": "lensSessionRoute",
+      "timeoutMs": 10000
+    },
+    {
+      "path": "/api/lens/search",
+      "methods": [
+        "GET"
+      ],
+      "handler": "lensSearchRoute",
+      "timeoutMs": 25000
+    },
+    {
+      "path": "/api/session/:id/summary",
+      "methods": [
+        "POST"
+      ],
+      "handler": "summarizeRoute",
+      "timeoutMs": 10000
+    }
+  ],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "lensDb": {
+        "type": "string",
+        "description": "Path of the jsonl-lens corpus (all.db). ORACLE_LENS_DB wins when set; the default is /opt/data/.lens/all.db."
+      }
+    }
+  },
+  "license": "MIT"
+}

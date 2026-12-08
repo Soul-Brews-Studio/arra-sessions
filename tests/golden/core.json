@@ -1,0 +1,1818 @@
+{
+  "corpus": {
+    "http": [
+      {
+        "name": "status",
+        "method": "GET",
+        "path": "/api/lens/status",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": true,
+              "path": "<ROOT>/lens.db",
+              "sessions": 3,
+              "beats": 8,
+              "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+            },
+            "available": true,
+            "path": "<ROOT>/lens.db",
+            "sessions": 3,
+            "beats": 8,
+            "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+          }
+        }
+      },
+      {
+        "name": "search missing q",
+        "method": "GET",
+        "path": "/api/lens/search",
+        "answer": {
+          "status": 400,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Missing required query parameter: q"
+          }
+        }
+      },
+      {
+        "name": "search blank q",
+        "method": "GET",
+        "path": "/api/lens/search?q=%20%20",
+        "answer": {
+          "status": 400,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Missing required query parameter: q"
+          }
+        }
+      },
+      {
+        "name": "search colon",
+        "method": "GET",
+        "path": "/api/lens/search?q=db:push",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": true,
+              "query": "db:push",
+              "includeTools": false,
+              "count": 2,
+              "hits": [
+                {
+                  "session_id": "s-alpha",
+                  "seq": 2,
+                  "ts": "2026-12-01T10:00:09.000Z",
+                  "who": "assistant",
+                  "project": "Soul-Brews-Studio/arra-oracle-v3",
+                  "what": "drizzle skips IF NOT EXISTS for indexes, so db:push fails"
+                },
+                {
+                  "session_id": "s-alpha",
+                  "seq": 1,
+                  "ts": "2026-12-01T10:00:01.000Z",
+                  "who": "human",
+                  "project": "Soul-Brews-Studio/arra-oracle-v3",
+                  "what": "why does db:push fail on file_path?"
+                }
+              ],
+              "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+            },
+            "available": true,
+            "query": "db:push",
+            "includeTools": false,
+            "count": 2,
+            "hits": [
+              {
+                "session_id": "s-alpha",
+                "seq": 2,
+                "ts": "2026-12-01T10:00:09.000Z",
+                "who": "assistant",
+                "project": "Soul-Brews-Studio/arra-oracle-v3",
+                "what": "drizzle skips IF NOT EXISTS for indexes, so db:push fails"
+              },
+              {
+                "session_id": "s-alpha",
+                "seq": 1,
+                "ts": "2026-12-01T10:00:01.000Z",
+                "who": "human",
+                "project": "Soul-Brews-Studio/arra-oracle-v3",
+                "what": "why does db:push fail on file_path?"
+              }
+            ],
+            "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+          }
+        }
+      },
+      {
+        "name": "search underscore is literal",
+        "method": "GET",
+        "path": "/api/lens/search?q=file_path",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": true,
+              "query": "file_path",
+              "includeTools": false,
+              "count": 1,
+              "hits": [
+                {
+                  "session_id": "s-alpha",
+                  "seq": 1,
+                  "ts": "2026-12-01T10:00:01.000Z",
+                  "who": "human",
+                  "project": "Soul-Brews-Studio/arra-oracle-v3",
+                  "what": "why does db:push fail on file_path?"
+                }
+              ],
+              "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+            },
+            "available": true,
+            "query": "file_path",
+            "includeTools": false,
+            "count": 1,
+            "hits": [
+              {
+                "session_id": "s-alpha",
+                "seq": 1,
+                "ts": "2026-12-01T10:00:01.000Z",
+                "who": "human",
+                "project": "Soul-Brews-Studio/arra-oracle-v3",
+                "what": "why does db:push fail on file_path?"
+              }
+            ],
+            "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+          }
+        }
+      },
+      {
+        "name": "search underscore is not a wildcard",
+        "method": "GET",
+        "path": "/api/lens/search?q=db_push",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": true,
+              "query": "db_push",
+              "includeTools": false,
+              "count": 0,
+              "hits": [],
+              "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+            },
+            "available": true,
+            "query": "db_push",
+            "includeTools": false,
+            "count": 0,
+            "hits": [],
+            "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+          }
+        }
+      },
+      {
+        "name": "search percent is not a wildcard",
+        "method": "GET",
+        "path": "/api/lens/search?q=d%25h",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": true,
+              "query": "d%h",
+              "includeTools": false,
+              "count": 0,
+              "hits": [],
+              "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+            },
+            "available": true,
+            "query": "d%h",
+            "includeTools": false,
+            "count": 0,
+            "hits": [],
+            "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+          }
+        }
+      },
+      {
+        "name": "search percent is literal",
+        "method": "GET",
+        "path": "/api/lens/search?q=100%25",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": true,
+              "query": "100%",
+              "includeTools": false,
+              "count": 1,
+              "hits": [
+                {
+                  "session_id": "s-alpha",
+                  "seq": 3,
+                  "ts": "2026-12-01T10:00:10.000Z",
+                  "who": "thinking",
+                  "project": "Soul-Brews-Studio/arra-oracle-v3",
+                  "what": "check the 100% case and the under_score case"
+                }
+              ],
+              "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+            },
+            "available": true,
+            "query": "100%",
+            "includeTools": false,
+            "count": 1,
+            "hits": [
+              {
+                "session_id": "s-alpha",
+                "seq": 3,
+                "ts": "2026-12-01T10:00:10.000Z",
+                "who": "thinking",
+                "project": "Soul-Brews-Studio/arra-oracle-v3",
+                "what": "check the 100% case and the under_score case"
+              }
+            ],
+            "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+          }
+        }
+      },
+      {
+        "name": "search thai",
+        "method": "GET",
+        "path": "/api/lens/search?q=%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B8%E0%B8%A1",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": true,
+              "query": "ประชุม",
+              "includeTools": false,
+              "count": 1,
+              "hits": [
+                {
+                  "session_id": "s-beta",
+                  "seq": 1,
+                  "ts": "2026-12-02T08:00:01.000Z",
+                  "who": "human",
+                  "project": "Soul-Brews-Studio/maw-js",
+                  "what": "สรุปการประชุมเรื่อง supersede ให้หน่อย"
+                }
+              ],
+              "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+            },
+            "available": true,
+            "query": "ประชุม",
+            "includeTools": false,
+            "count": 1,
+            "hits": [
+              {
+                "session_id": "s-beta",
+                "seq": 1,
+                "ts": "2026-12-02T08:00:01.000Z",
+                "who": "human",
+                "project": "Soul-Brews-Studio/maw-js",
+                "what": "สรุปการประชุมเรื่อง supersede ให้หน่อย"
+              }
+            ],
+            "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+          }
+        }
+      },
+      {
+        "name": "search tools included",
+        "method": "GET",
+        "path": "/api/lens/search?q=file_path&includeTools=true",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": true,
+              "query": "file_path",
+              "includeTools": true,
+              "count": 2,
+              "hits": [
+                {
+                  "session_id": "s-alpha",
+                  "seq": 4,
+                  "ts": "2026-12-01T10:00:11.000Z",
+                  "who": "tool",
+                  "project": "Soul-Brews-Studio/arra-oracle-v3",
+                  "what": "{\"cmd\":\"bun db:push --file_path=x\"}"
+                },
+                {
+                  "session_id": "s-alpha",
+                  "seq": 1,
+                  "ts": "2026-12-01T10:00:01.000Z",
+                  "who": "human",
+                  "project": "Soul-Brews-Studio/arra-oracle-v3",
+                  "what": "why does db:push fail on file_path?"
+                }
+              ],
+              "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+            },
+            "available": true,
+            "query": "file_path",
+            "includeTools": true,
+            "count": 2,
+            "hits": [
+              {
+                "session_id": "s-alpha",
+                "seq": 4,
+                "ts": "2026-12-01T10:00:11.000Z",
+                "who": "tool",
+                "project": "Soul-Brews-Studio/arra-oracle-v3",
+                "what": "{\"cmd\":\"bun db:push --file_path=x\"}"
+              },
+              {
+                "session_id": "s-alpha",
+                "seq": 1,
+                "ts": "2026-12-01T10:00:01.000Z",
+                "who": "human",
+                "project": "Soul-Brews-Studio/arra-oracle-v3",
+                "what": "why does db:push fail on file_path?"
+              }
+            ],
+            "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+          }
+        }
+      },
+      {
+        "name": "search project and limit",
+        "method": "GET",
+        "path": "/api/lens/search?q=db&project=Soul-Brews-Studio%2Farra-oracle-v3&limit=1",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": true,
+              "query": "db",
+              "includeTools": false,
+              "count": 1,
+              "hits": [
+                {
+                  "session_id": "s-alpha",
+                  "seq": 2,
+                  "ts": "2026-12-01T10:00:09.000Z",
+                  "who": "assistant",
+                  "project": "Soul-Brews-Studio/arra-oracle-v3",
+                  "what": "drizzle skips IF NOT EXISTS for indexes, so db:push fails"
+                }
+              ],
+              "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+            },
+            "available": true,
+            "query": "db",
+            "includeTools": false,
+            "count": 1,
+            "hits": [
+              {
+                "session_id": "s-alpha",
+                "seq": 2,
+                "ts": "2026-12-01T10:00:09.000Z",
+                "who": "assistant",
+                "project": "Soul-Brews-Studio/arra-oracle-v3",
+                "what": "drizzle skips IF NOT EXISTS for indexes, so db:push fails"
+              }
+            ],
+            "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+          }
+        }
+      },
+      {
+        "name": "search repeated q: the last one wins",
+        "method": "GET",
+        "path": "/api/lens/search?q=a&q=b",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": true,
+              "query": "b",
+              "includeTools": false,
+              "count": 3,
+              "hits": [
+                {
+                  "session_id": "s-beta",
+                  "seq": 2,
+                  "ts": "2026-12-02T08:00:05.000Z",
+                  "who": "assistant",
+                  "project": "Soul-Brews-Studio/maw-js",
+                  "what": "supersede keeps the old document readable"
+                },
+                {
+                  "session_id": "s-alpha",
+                  "seq": 2,
+                  "ts": "2026-12-01T10:00:09.000Z",
+                  "who": "assistant",
+                  "project": "Soul-Brews-Studio/arra-oracle-v3",
+                  "what": "drizzle skips IF NOT EXISTS for indexes, so db:push fails"
+                },
+                {
+                  "session_id": "s-alpha",
+                  "seq": 1,
+                  "ts": "2026-12-01T10:00:01.000Z",
+                  "who": "human",
+                  "project": "Soul-Brews-Studio/arra-oracle-v3",
+                  "what": "why does db:push fail on file_path?"
+                }
+              ],
+              "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+            },
+            "available": true,
+            "query": "b",
+            "includeTools": false,
+            "count": 3,
+            "hits": [
+              {
+                "session_id": "s-beta",
+                "seq": 2,
+                "ts": "2026-12-02T08:00:05.000Z",
+                "who": "assistant",
+                "project": "Soul-Brews-Studio/maw-js",
+                "what": "supersede keeps the old document readable"
+              },
+              {
+                "session_id": "s-alpha",
+                "seq": 2,
+                "ts": "2026-12-01T10:00:09.000Z",
+                "who": "assistant",
+                "project": "Soul-Brews-Studio/arra-oracle-v3",
+                "what": "drizzle skips IF NOT EXISTS for indexes, so db:push fails"
+              },
+              {
+                "session_id": "s-alpha",
+                "seq": 1,
+                "ts": "2026-12-01T10:00:01.000Z",
+                "who": "human",
+                "project": "Soul-Brews-Studio/arra-oracle-v3",
+                "what": "why does db:push fail on file_path?"
+              }
+            ],
+            "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+          }
+        }
+      },
+      {
+        "name": "sessions",
+        "method": "GET",
+        "path": "/api/lens/sessions",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": true,
+              "count": 3,
+              "summarized": 2,
+              "sessions": [
+                {
+                  "id": "s-alpha",
+                  "project": "Soul-Brews-Studio/arra-oracle-v3",
+                  "created": "2026-12-01T10:00:00.000Z",
+                  "modified": "2026-12-03T09:30:00.000Z",
+                  "beats": 5,
+                  "summary": {
+                    "sessionId": "s-alpha",
+                    "documentId": "session-summary_s-alpha",
+                    "sourceFile": "ψ/memory/session-summaries/s-alpha.md",
+                    "author": "claude-opus-5",
+                    "createdAt": 1780000000000,
+                    "superseded": false,
+                    "supersededBy": null,
+                    "supersededAt": null,
+                    "supersededReason": null
+                  }
+                },
+                {
+                  "id": "s-beta",
+                  "project": "Soul-Brews-Studio/maw-js",
+                  "created": "2026-12-02T08:00:00.000Z",
+                  "modified": "2026-12-02T09:00:00.000Z",
+                  "beats": 2,
+                  "summary": {
+                    "sessionId": "s-beta",
+                    "documentId": "session-summary_acme_s-beta",
+                    "sourceFile": "ψ/memory/session-summaries/acme/s-beta.md",
+                    "author": null,
+                    "createdAt": 1780000100000,
+                    "superseded": true,
+                    "supersededBy": "learning_2026-12-04_newer",
+                    "supersededAt": 1780000200000,
+                    "supersededReason": "better summary"
+                  }
+                },
+                {
+                  "id": "s-gamma",
+                  "project": "Soul-Brews-Studio/arra-oracle-v3",
+                  "created": "2026-11-30T08:00:00.000Z",
+                  "modified": "2026-11-30T09:00:00.000Z",
+                  "beats": 1,
+                  "summary": null
+                }
+              ],
+              "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+            },
+            "available": true,
+            "count": 3,
+            "summarized": 2,
+            "sessions": [
+              {
+                "id": "s-alpha",
+                "project": "Soul-Brews-Studio/arra-oracle-v3",
+                "created": "2026-12-01T10:00:00.000Z",
+                "modified": "2026-12-03T09:30:00.000Z",
+                "beats": 5,
+                "summary": {
+                  "sessionId": "s-alpha",
+                  "documentId": "session-summary_s-alpha",
+                  "sourceFile": "ψ/memory/session-summaries/s-alpha.md",
+                  "author": "claude-opus-5",
+                  "createdAt": 1780000000000,
+                  "superseded": false,
+                  "supersededBy": null,
+                  "supersededAt": null,
+                  "supersededReason": null
+                }
+              },
+              {
+                "id": "s-beta",
+                "project": "Soul-Brews-Studio/maw-js",
+                "created": "2026-12-02T08:00:00.000Z",
+                "modified": "2026-12-02T09:00:00.000Z",
+                "beats": 2,
+                "summary": {
+                  "sessionId": "s-beta",
+                  "documentId": "session-summary_acme_s-beta",
+                  "sourceFile": "ψ/memory/session-summaries/acme/s-beta.md",
+                  "author": null,
+                  "createdAt": 1780000100000,
+                  "superseded": true,
+                  "supersededBy": "learning_2026-12-04_newer",
+                  "supersededAt": 1780000200000,
+                  "supersededReason": "better summary"
+                }
+              },
+              {
+                "id": "s-gamma",
+                "project": "Soul-Brews-Studio/arra-oracle-v3",
+                "created": "2026-11-30T08:00:00.000Z",
+                "modified": "2026-11-30T09:00:00.000Z",
+                "beats": 1,
+                "summary": null
+              }
+            ],
+            "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+          }
+        }
+      },
+      {
+        "name": "sessions project and limit",
+        "method": "GET",
+        "path": "/api/lens/sessions?project=Soul-Brews-Studio%2Farra-oracle-v3&limit=1",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": true,
+              "count": 1,
+              "summarized": 1,
+              "sessions": [
+                {
+                  "id": "s-alpha",
+                  "project": "Soul-Brews-Studio/arra-oracle-v3",
+                  "created": "2026-12-01T10:00:00.000Z",
+                  "modified": "2026-12-03T09:30:00.000Z",
+                  "beats": 5,
+                  "summary": {
+                    "sessionId": "s-alpha",
+                    "documentId": "session-summary_s-alpha",
+                    "sourceFile": "ψ/memory/session-summaries/s-alpha.md",
+                    "author": "claude-opus-5",
+                    "createdAt": 1780000000000,
+                    "superseded": false,
+                    "supersededBy": null,
+                    "supersededAt": null,
+                    "supersededReason": null
+                  }
+                }
+              ],
+              "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+            },
+            "available": true,
+            "count": 1,
+            "summarized": 1,
+            "sessions": [
+              {
+                "id": "s-alpha",
+                "project": "Soul-Brews-Studio/arra-oracle-v3",
+                "created": "2026-12-01T10:00:00.000Z",
+                "modified": "2026-12-03T09:30:00.000Z",
+                "beats": 5,
+                "summary": {
+                  "sessionId": "s-alpha",
+                  "documentId": "session-summary_s-alpha",
+                  "sourceFile": "ψ/memory/session-summaries/s-alpha.md",
+                  "author": "claude-opus-5",
+                  "createdAt": 1780000000000,
+                  "superseded": false,
+                  "supersededBy": null,
+                  "supersededAt": null,
+                  "supersededReason": null
+                }
+              }
+            ],
+            "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+          }
+        }
+      },
+      {
+        "name": "sessions since",
+        "method": "GET",
+        "path": "/api/lens/sessions?since=2026-12-02",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": true,
+              "count": 2,
+              "summarized": 2,
+              "sessions": [
+                {
+                  "id": "s-alpha",
+                  "project": "Soul-Brews-Studio/arra-oracle-v3",
+                  "created": "2026-12-01T10:00:00.000Z",
+                  "modified": "2026-12-03T09:30:00.000Z",
+                  "beats": 5,
+                  "summary": {
+                    "sessionId": "s-alpha",
+                    "documentId": "session-summary_s-alpha",
+                    "sourceFile": "ψ/memory/session-summaries/s-alpha.md",
+                    "author": "claude-opus-5",
+                    "createdAt": 1780000000000,
+                    "superseded": false,
+                    "supersededBy": null,
+                    "supersededAt": null,
+                    "supersededReason": null
+                  }
+                },
+                {
+                  "id": "s-beta",
+                  "project": "Soul-Brews-Studio/maw-js",
+                  "created": "2026-12-02T08:00:00.000Z",
+                  "modified": "2026-12-02T09:00:00.000Z",
+                  "beats": 2,
+                  "summary": {
+                    "sessionId": "s-beta",
+                    "documentId": "session-summary_acme_s-beta",
+                    "sourceFile": "ψ/memory/session-summaries/acme/s-beta.md",
+                    "author": null,
+                    "createdAt": 1780000100000,
+                    "superseded": true,
+                    "supersededBy": "learning_2026-12-04_newer",
+                    "supersededAt": 1780000200000,
+                    "supersededReason": "better summary"
+                  }
+                }
+              ],
+              "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+            },
+            "available": true,
+            "count": 2,
+            "summarized": 2,
+            "sessions": [
+              {
+                "id": "s-alpha",
+                "project": "Soul-Brews-Studio/arra-oracle-v3",
+                "created": "2026-12-01T10:00:00.000Z",
+                "modified": "2026-12-03T09:30:00.000Z",
+                "beats": 5,
+                "summary": {
+                  "sessionId": "s-alpha",
+                  "documentId": "session-summary_s-alpha",
+                  "sourceFile": "ψ/memory/session-summaries/s-alpha.md",
+                  "author": "claude-opus-5",
+                  "createdAt": 1780000000000,
+                  "superseded": false,
+                  "supersededBy": null,
+                  "supersededAt": null,
+                  "supersededReason": null
+                }
+              },
+              {
+                "id": "s-beta",
+                "project": "Soul-Brews-Studio/maw-js",
+                "created": "2026-12-02T08:00:00.000Z",
+                "modified": "2026-12-02T09:00:00.000Z",
+                "beats": 2,
+                "summary": {
+                  "sessionId": "s-beta",
+                  "documentId": "session-summary_acme_s-beta",
+                  "sourceFile": "ψ/memory/session-summaries/acme/s-beta.md",
+                  "author": null,
+                  "createdAt": 1780000100000,
+                  "superseded": true,
+                  "supersededBy": "learning_2026-12-04_newer",
+                  "supersededAt": 1780000200000,
+                  "supersededReason": "better summary"
+                }
+              }
+            ],
+            "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+          }
+        }
+      },
+      {
+        "name": "session with summary",
+        "method": "GET",
+        "path": "/api/lens/sessions/s-alpha",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": true,
+              "sessionId": "s-alpha",
+              "count": 4,
+              "turns": [
+                {
+                  "session_id": "s-alpha",
+                  "seq": 1,
+                  "ts": "2026-12-01T10:00:01.000Z",
+                  "who": "human",
+                  "what": "why does db:push fail on file_path?"
+                },
+                {
+                  "session_id": "s-alpha",
+                  "seq": 2,
+                  "ts": "2026-12-01T10:00:09.000Z",
+                  "who": "assistant",
+                  "what": "drizzle skips IF NOT EXISTS for indexes, so db:push fails"
+                },
+                {
+                  "session_id": "s-alpha",
+                  "seq": 3,
+                  "ts": "2026-12-01T10:00:10.000Z",
+                  "who": "thinking",
+                  "what": "check the 100% case and the under_score case"
+                },
+                {
+                  "session_id": "s-alpha",
+                  "seq": 5,
+                  "ts": "2026-12-01T10:01:00.000Z",
+                  "who": "assistant",
+                  "what": "long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long "
+                }
+              ],
+              "summary": {
+                "sessionId": "s-alpha",
+                "documentId": "session-summary_s-alpha",
+                "sourceFile": "ψ/memory/session-summaries/s-alpha.md",
+                "author": "claude-opus-5",
+                "createdAt": 1780000000000,
+                "superseded": false,
+                "supersededBy": null,
+                "supersededAt": null,
+                "supersededReason": null,
+                "content": "---\nid: session-summary_s-alpha\ntype: learning\ntitle: Summary\nconcepts: [session-summary]\ncreated: 2026-12-03\nsource: session-summary from claude-opus-5\n---\n\n# Summary\n\nChose two database files.\n\nThe indexer backs up the whole DB each run.\n\n---\n*Added via session auto-summary*\n",
+                "text": "Chose two database files.\n\nThe indexer backs up the whole DB each run."
+              },
+              "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+            },
+            "available": true,
+            "sessionId": "s-alpha",
+            "count": 4,
+            "turns": [
+              {
+                "session_id": "s-alpha",
+                "seq": 1,
+                "ts": "2026-12-01T10:00:01.000Z",
+                "who": "human",
+                "what": "why does db:push fail on file_path?"
+              },
+              {
+                "session_id": "s-alpha",
+                "seq": 2,
+                "ts": "2026-12-01T10:00:09.000Z",
+                "who": "assistant",
+                "what": "drizzle skips IF NOT EXISTS for indexes, so db:push fails"
+              },
+              {
+                "session_id": "s-alpha",
+                "seq": 3,
+                "ts": "2026-12-01T10:00:10.000Z",
+                "who": "thinking",
+                "what": "check the 100% case and the under_score case"
+              },
+              {
+                "session_id": "s-alpha",
+                "seq": 5,
+                "ts": "2026-12-01T10:01:00.000Z",
+                "who": "assistant",
+                "what": "long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long "
+              }
+            ],
+            "summary": {
+              "sessionId": "s-alpha",
+              "documentId": "session-summary_s-alpha",
+              "sourceFile": "ψ/memory/session-summaries/s-alpha.md",
+              "author": "claude-opus-5",
+              "createdAt": 1780000000000,
+              "superseded": false,
+              "supersededBy": null,
+              "supersededAt": null,
+              "supersededReason": null,
+              "content": "---\nid: session-summary_s-alpha\ntype: learning\ntitle: Summary\nconcepts: [session-summary]\ncreated: 2026-12-03\nsource: session-summary from claude-opus-5\n---\n\n# Summary\n\nChose two database files.\n\nThe indexer backs up the whole DB each run.\n\n---\n*Added via session auto-summary*\n",
+              "text": "Chose two database files.\n\nThe indexer backs up the whole DB each run."
+            },
+            "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+          }
+        }
+      },
+      {
+        "name": "session paged with tools",
+        "method": "GET",
+        "path": "/api/lens/sessions/s-alpha?includeTools=true&limit=2&offset=1",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": true,
+              "sessionId": "s-alpha",
+              "count": 2,
+              "turns": [
+                {
+                  "session_id": "s-alpha",
+                  "seq": 2,
+                  "ts": "2026-12-01T10:00:09.000Z",
+                  "who": "assistant",
+                  "what": "drizzle skips IF NOT EXISTS for indexes, so db:push fails"
+                },
+                {
+                  "session_id": "s-alpha",
+                  "seq": 3,
+                  "ts": "2026-12-01T10:00:10.000Z",
+                  "who": "thinking",
+                  "what": "check the 100% case and the under_score case"
+                }
+              ],
+              "summary": {
+                "sessionId": "s-alpha",
+                "documentId": "session-summary_s-alpha",
+                "sourceFile": "ψ/memory/session-summaries/s-alpha.md",
+                "author": "claude-opus-5",
+                "createdAt": 1780000000000,
+                "superseded": false,
+                "supersededBy": null,
+                "supersededAt": null,
+                "supersededReason": null,
+                "content": "---\nid: session-summary_s-alpha\ntype: learning\ntitle: Summary\nconcepts: [session-summary]\ncreated: 2026-12-03\nsource: session-summary from claude-opus-5\n---\n\n# Summary\n\nChose two database files.\n\nThe indexer backs up the whole DB each run.\n\n---\n*Added via session auto-summary*\n",
+                "text": "Chose two database files.\n\nThe indexer backs up the whole DB each run."
+              },
+              "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+            },
+            "available": true,
+            "sessionId": "s-alpha",
+            "count": 2,
+            "turns": [
+              {
+                "session_id": "s-alpha",
+                "seq": 2,
+                "ts": "2026-12-01T10:00:09.000Z",
+                "who": "assistant",
+                "what": "drizzle skips IF NOT EXISTS for indexes, so db:push fails"
+              },
+              {
+                "session_id": "s-alpha",
+                "seq": 3,
+                "ts": "2026-12-01T10:00:10.000Z",
+                "who": "thinking",
+                "what": "check the 100% case and the under_score case"
+              }
+            ],
+            "summary": {
+              "sessionId": "s-alpha",
+              "documentId": "session-summary_s-alpha",
+              "sourceFile": "ψ/memory/session-summaries/s-alpha.md",
+              "author": "claude-opus-5",
+              "createdAt": 1780000000000,
+              "superseded": false,
+              "supersededBy": null,
+              "supersededAt": null,
+              "supersededReason": null,
+              "content": "---\nid: session-summary_s-alpha\ntype: learning\ntitle: Summary\nconcepts: [session-summary]\ncreated: 2026-12-03\nsource: session-summary from claude-opus-5\n---\n\n# Summary\n\nChose two database files.\n\nThe indexer backs up the whole DB each run.\n\n---\n*Added via session auto-summary*\n",
+              "text": "Chose two database files.\n\nThe indexer backs up the whole DB each run."
+            },
+            "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+          }
+        }
+      },
+      {
+        "name": "session with a superseded tenant summary",
+        "method": "GET",
+        "path": "/api/lens/sessions/s-beta",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": true,
+              "sessionId": "s-beta",
+              "count": 2,
+              "turns": [
+                {
+                  "session_id": "s-beta",
+                  "seq": 1,
+                  "ts": "2026-12-02T08:00:01.000Z",
+                  "who": "human",
+                  "what": "สรุปการประชุมเรื่อง supersede ให้หน่อย"
+                },
+                {
+                  "session_id": "s-beta",
+                  "seq": 2,
+                  "ts": "2026-12-02T08:00:05.000Z",
+                  "who": "assistant",
+                  "what": "supersede keeps the old document readable"
+                }
+              ],
+              "summary": {
+                "sessionId": "s-beta",
+                "documentId": "session-summary_acme_s-beta",
+                "sourceFile": "ψ/memory/session-summaries/acme/s-beta.md",
+                "author": null,
+                "createdAt": 1780000100000,
+                "superseded": true,
+                "supersededBy": "learning_2026-12-04_newer",
+                "supersededAt": 1780000200000,
+                "supersededReason": "better summary",
+                "content": "---\nid: session-summary_acme_s-beta\ntype: learning\ntitle: Summary\nconcepts: [session-summary]\ncreated: 2026-12-03\nsource: session-summary\n---\n\n# Summary\n\nDecided to supersede, never overwrite.\n\n---\n*Added via session auto-summary*\n",
+                "text": "Decided to supersede, never overwrite."
+              },
+              "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+            },
+            "available": true,
+            "sessionId": "s-beta",
+            "count": 2,
+            "turns": [
+              {
+                "session_id": "s-beta",
+                "seq": 1,
+                "ts": "2026-12-02T08:00:01.000Z",
+                "who": "human",
+                "what": "สรุปการประชุมเรื่อง supersede ให้หน่อย"
+              },
+              {
+                "session_id": "s-beta",
+                "seq": 2,
+                "ts": "2026-12-02T08:00:05.000Z",
+                "who": "assistant",
+                "what": "supersede keeps the old document readable"
+              }
+            ],
+            "summary": {
+              "sessionId": "s-beta",
+              "documentId": "session-summary_acme_s-beta",
+              "sourceFile": "ψ/memory/session-summaries/acme/s-beta.md",
+              "author": null,
+              "createdAt": 1780000100000,
+              "superseded": true,
+              "supersededBy": "learning_2026-12-04_newer",
+              "supersededAt": 1780000200000,
+              "supersededReason": "better summary",
+              "content": "---\nid: session-summary_acme_s-beta\ntype: learning\ntitle: Summary\nconcepts: [session-summary]\ncreated: 2026-12-03\nsource: session-summary\n---\n\n# Summary\n\nDecided to supersede, never overwrite.\n\n---\n*Added via session auto-summary*\n",
+              "text": "Decided to supersede, never overwrite."
+            },
+            "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+          }
+        }
+      },
+      {
+        "name": "session without summary",
+        "method": "GET",
+        "path": "/api/lens/sessions/s-gamma",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": true,
+              "sessionId": "s-gamma",
+              "count": 1,
+              "turns": [
+                {
+                  "session_id": "s-gamma",
+                  "seq": 1,
+                  "ts": "2026-11-30T08:00:01.000Z",
+                  "who": "human",
+                  "what": "hello gamma"
+                }
+              ],
+              "summary": null,
+              "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+            },
+            "available": true,
+            "sessionId": "s-gamma",
+            "count": 1,
+            "turns": [
+              {
+                "session_id": "s-gamma",
+                "seq": 1,
+                "ts": "2026-11-30T08:00:01.000Z",
+                "who": "human",
+                "what": "hello gamma"
+              }
+            ],
+            "summary": null,
+            "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+          }
+        }
+      },
+      {
+        "name": "session unknown",
+        "method": "GET",
+        "path": "/api/lens/sessions/nope",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": true,
+              "sessionId": "nope",
+              "count": 0,
+              "turns": [],
+              "summary": null,
+              "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+            },
+            "available": true,
+            "sessionId": "nope",
+            "count": 0,
+            "turns": [],
+            "summary": null,
+            "note": "ts values are +7h and mislabelled UTC upstream (jsonl-lens#1); ordering is self-consistent"
+          }
+        }
+      },
+      {
+        "name": "summary blank",
+        "method": "POST",
+        "path": "/api/session/w-1/summary",
+        "body": {
+          "summary": "   "
+        },
+        "answer": {
+          "status": 400,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Missing required field: summary"
+          }
+        }
+      },
+      {
+        "name": "summary too long",
+        "method": "POST",
+        "path": "/api/session/w-1/summary",
+        "body": {
+          "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "answer": {
+          "status": 400,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "summary exceeds max length (4000 chars)"
+          }
+        }
+      },
+      {
+        "name": "summary invalid session id",
+        "method": "POST",
+        "path": "/api/session/---/summary",
+        "body": {
+          "summary": "valid"
+        },
+        "answer": {
+          "status": 400,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Invalid session id"
+          }
+        }
+      },
+      {
+        "name": "summary body missing summary is 422",
+        "method": "POST",
+        "path": "/api/session/w-1/summary",
+        "body": {},
+        "loose": true,
+        "answer": {
+          "status": 422,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Unprocessable Entity",
+            "code": 422,
+            "details": {
+              "message": "{\n  \"type\": \"validation\",\n  \"on\": \"body\",\n  \"property\": \"/summary\",\n  \"message\": \"Expected string\",\n  \"summary\": \"Expected property 'summary' to be string but found: undefined\",\n  \"expected\": {\n    \"summary\": \"\"\n  },\n  \"found\": {},\n  \"errors\": [\n    {\n      \"type\": 54,\n      \"schema\": {\n        \"type\": \"string\"\n      },\n      \"path\": \"/summary\",\n      \"message\": \"Expected string\",\n      \"errors\": [],\n      \"summary\": \"Expected property 'summary' to be string but found: undefined\"\n    }\n  ]\n}",
+              "correlationId": "a04b33ee-3f9a-4835-9898-187e6bd5829f"
+            }
+          }
+        }
+      },
+      {
+        "name": "summary oracle of the wrong type is 422",
+        "method": "POST",
+        "path": "/api/session/w-1/summary",
+        "body": {
+          "summary": "s",
+          "oracle": 5
+        },
+        "loose": true,
+        "answer": {
+          "status": 422,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Unprocessable Entity",
+            "code": 422,
+            "details": {
+              "message": "{\n  \"type\": \"validation\",\n  \"on\": \"body\",\n  \"property\": \"/oracle\",\n  \"message\": \"Expected string\",\n  \"summary\": \"Expected property 'oracle' to be string but found: 5\",\n  \"expected\": {\n    \"summary\": \"\"\n  },\n  \"found\": {\n    \"summary\": \"s\",\n    \"oracle\": 5\n  },\n  \"errors\": [\n    {\n      \"type\": 54,\n      \"schema\": {\n        \"type\": \"string\"\n      },\n      \"path\": \"/oracle\",\n      \"value\": 5,\n      \"message\": \"Expected string\",\n      \"errors\": [],\n      \"summary\": \"Expected property 'oracle' to be string but found: 5\"\n    }\n  ]\n}",
+              "correlationId": "4136efd7-8814-4249-93ef-fed5be884641"
+            }
+          }
+        }
+      },
+      {
+        "name": "summary written",
+        "method": "POST",
+        "path": "/api/session/w-1/summary",
+        "body": {
+          "summary": "First line.\n\nMore.",
+          "oracle": "codex bot"
+        },
+        "loose": true,
+        "answer": {
+          "status": 201,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "ok": true,
+              "source_file": "ψ/memory/session-summaries/w-1.md",
+              "learning_id": "session-summary_w-1",
+              "tenant_id": "default"
+            },
+            "ok": true,
+            "source_file": "ψ/memory/session-summaries/w-1.md",
+            "learning_id": "session-summary_w-1",
+            "tenant_id": "default"
+          }
+        }
+      },
+      {
+        "name": "summary twice is 409",
+        "method": "POST",
+        "path": "/api/session/w-1/summary",
+        "body": {
+          "summary": "Again."
+        },
+        "answer": {
+          "status": 409,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Session summary already exists"
+          }
+        }
+      }
+    ],
+    "tools": [
+      {
+        "name": "list",
+        "tool": "oracle_session_list",
+        "input": {},
+        "answer": {
+          "isError": false,
+          "text": "{\n  \"success\": true,\n  \"available\": true,\n  \"count\": 3,\n  \"sessions\": [\n    {\n      \"id\": \"s-alpha\",\n      \"project\": \"Soul-Brews-Studio/arra-oracle-v3\",\n      \"created\": \"2026-12-01T10:00:00.000Z\",\n      \"modified\": \"2026-12-03T09:30:00.000Z\",\n      \"beats\": 5\n    },\n    {\n      \"id\": \"s-beta\",\n      \"project\": \"Soul-Brews-Studio/maw-js\",\n      \"created\": \"2026-12-02T08:00:00.000Z\",\n      \"modified\": \"2026-12-02T09:00:00.000Z\",\n      \"beats\": 2\n    },\n    {\n      \"id\": \"s-gamma\",\n      \"project\": \"Soul-Brews-Studio/arra-oracle-v3\",\n      \"created\": \"2026-11-30T08:00:00.000Z\",\n      \"modified\": \"2026-11-30T09:00:00.000Z\",\n      \"beats\": 1\n    }\n  ]\n}"
+        }
+      },
+      {
+        "name": "list limited",
+        "tool": "oracle_session_list",
+        "input": {
+          "limit": 1,
+          "project": "Soul-Brews-Studio/arra-oracle-v3"
+        },
+        "answer": {
+          "isError": false,
+          "text": "{\n  \"success\": true,\n  \"available\": true,\n  \"count\": 1,\n  \"sessions\": [\n    {\n      \"id\": \"s-alpha\",\n      \"project\": \"Soul-Brews-Studio/arra-oracle-v3\",\n      \"created\": \"2026-12-01T10:00:00.000Z\",\n      \"modified\": \"2026-12-03T09:30:00.000Z\",\n      \"beats\": 5\n    }\n  ]\n}"
+        }
+      },
+      {
+        "name": "get needs sessionId",
+        "tool": "oracle_session_get",
+        "input": {},
+        "answer": {
+          "isError": true,
+          "text": "{\n  \"success\": false,\n  \"error\": \"oracle_session_get requires sessionId\"\n}"
+        }
+      },
+      {
+        "name": "get",
+        "tool": "oracle_session_get",
+        "input": {
+          "sessionId": "s-alpha"
+        },
+        "answer": {
+          "isError": false,
+          "text": "{\n  \"success\": true,\n  \"available\": true,\n  \"sessionId\": \"s-alpha\",\n  \"count\": 4,\n  \"turns\": [\n    {\n      \"session_id\": \"s-alpha\",\n      \"seq\": 1,\n      \"ts\": \"2026-12-01T10:00:01.000Z\",\n      \"who\": \"human\",\n      \"what\": \"why does db:push fail on file_path?\"\n    },\n    {\n      \"session_id\": \"s-alpha\",\n      \"seq\": 2,\n      \"ts\": \"2026-12-01T10:00:09.000Z\",\n      \"who\": \"assistant\",\n      \"what\": \"drizzle skips IF NOT EXISTS for indexes, so db:push fails\"\n    },\n    {\n      \"session_id\": \"s-alpha\",\n      \"seq\": 3,\n      \"ts\": \"2026-12-01T10:00:10.000Z\",\n      \"who\": \"thinking\",\n      \"what\": \"check the 100% case and the under_score case\"\n    },\n    {\n      \"session_id\": \"s-alpha\",\n      \"seq\": 5,\n      \"ts\": \"2026-12-01T10:01:00.000Z\",\n      \"who\": \"assistant\",\n      \"what\": \"long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long \"\n    }\n  ]\n}"
+        }
+      },
+      {
+        "name": "get paged with tools",
+        "tool": "oracle_session_get",
+        "input": {
+          "sessionId": " s-alpha ",
+          "includeTools": true,
+          "limit": 2,
+          "offset": 1
+        },
+        "answer": {
+          "isError": false,
+          "text": "{\n  \"success\": true,\n  \"available\": true,\n  \"sessionId\": \"s-alpha\",\n  \"count\": 2,\n  \"turns\": [\n    {\n      \"session_id\": \"s-alpha\",\n      \"seq\": 2,\n      \"ts\": \"2026-12-01T10:00:09.000Z\",\n      \"who\": \"assistant\",\n      \"what\": \"drizzle skips IF NOT EXISTS for indexes, so db:push fails\"\n    },\n    {\n      \"session_id\": \"s-alpha\",\n      \"seq\": 3,\n      \"ts\": \"2026-12-01T10:00:10.000Z\",\n      \"who\": \"thinking\",\n      \"what\": \"check the 100% case and the under_score case\"\n    }\n  ]\n}"
+        }
+      },
+      {
+        "name": "search needs query",
+        "tool": "oracle_session_search",
+        "input": {},
+        "answer": {
+          "isError": true,
+          "text": "{\n  \"success\": false,\n  \"error\": \"oracle_session_search requires query\"\n}"
+        }
+      },
+      {
+        "name": "search",
+        "tool": "oracle_session_search",
+        "input": {
+          "query": "supersede"
+        },
+        "answer": {
+          "isError": false,
+          "text": "{\n  \"success\": true,\n  \"available\": true,\n  \"query\": \"supersede\",\n  \"includedTools\": false,\n  \"count\": 2,\n  \"hits\": [\n    {\n      \"session_id\": \"s-beta\",\n      \"seq\": 2,\n      \"ts\": \"2026-12-02T08:00:05.000Z\",\n      \"who\": \"assistant\",\n      \"project\": \"Soul-Brews-Studio/maw-js\",\n      \"what\": \"supersede keeps the old document readable\"\n    },\n    {\n      \"session_id\": \"s-beta\",\n      \"seq\": 1,\n      \"ts\": \"2026-12-02T08:00:01.000Z\",\n      \"who\": \"human\",\n      \"project\": \"Soul-Brews-Studio/maw-js\",\n      \"what\": \"สรุปการประชุมเรื่อง supersede ให้หน่อย\"\n    }\n  ]\n}"
+        }
+      },
+      {
+        "name": "search tools included",
+        "tool": "oracle_session_search",
+        "input": {
+          "query": "file_path",
+          "includeTools": true
+        },
+        "answer": {
+          "isError": false,
+          "text": "{\n  \"success\": true,\n  \"available\": true,\n  \"query\": \"file_path\",\n  \"includedTools\": true,\n  \"count\": 2,\n  \"hits\": [\n    {\n      \"session_id\": \"s-alpha\",\n      \"seq\": 4,\n      \"ts\": \"2026-12-01T10:00:11.000Z\",\n      \"who\": \"tool\",\n      \"project\": \"Soul-Brews-Studio/arra-oracle-v3\",\n      \"what\": \"{\\\"cmd\\\":\\\"bun db:push --file_path=x\\\"}\"\n    },\n    {\n      \"session_id\": \"s-alpha\",\n      \"seq\": 1,\n      \"ts\": \"2026-12-01T10:00:01.000Z\",\n      \"who\": \"human\",\n      \"project\": \"Soul-Brews-Studio/arra-oracle-v3\",\n      \"what\": \"why does db:push fail on file_path?\"\n    }\n  ]\n}"
+        }
+      },
+      {
+        "name": "search window",
+        "tool": "oracle_session_search",
+        "input": {
+          "query": "supersede",
+          "from": "2026-12-02T08:00:03.000Z",
+          "to": "2026-12-02T09:00:00.000Z"
+        },
+        "answer": {
+          "isError": false,
+          "text": "{\n  \"success\": true,\n  \"available\": true,\n  \"query\": \"supersede\",\n  \"includedTools\": false,\n  \"count\": 1,\n  \"hits\": [\n    {\n      \"session_id\": \"s-beta\",\n      \"seq\": 2,\n      \"ts\": \"2026-12-02T08:00:05.000Z\",\n      \"who\": \"assistant\",\n      \"project\": \"Soul-Brews-Studio/maw-js\",\n      \"what\": \"supersede keeps the old document readable\"\n    }\n  ]\n}"
+        }
+      },
+      {
+        "name": "search no hit",
+        "tool": "oracle_session_search",
+        "input": {
+          "query": "zzz-no-such-text"
+        },
+        "answer": {
+          "isError": false,
+          "text": "{\n  \"success\": true,\n  \"available\": true,\n  \"query\": \"zzz-no-such-text\",\n  \"includedTools\": false,\n  \"count\": 0,\n  \"hits\": []\n}"
+        }
+      },
+      {
+        "name": "summarize needs sessionId",
+        "tool": "oracle_session_summarize",
+        "input": {
+          "summary": "x",
+          "author": "a"
+        },
+        "answer": {
+          "isError": true,
+          "text": "{\n  \"success\": false,\n  \"error\": \"oracle_session_summarize requires sessionId\"\n}"
+        }
+      },
+      {
+        "name": "summarize needs summary",
+        "tool": "oracle_session_summarize",
+        "input": {
+          "sessionId": "s",
+          "author": "a"
+        },
+        "answer": {
+          "isError": true,
+          "text": "{\n  \"success\": false,\n  \"error\": \"oracle_session_summarize requires summary\"\n}"
+        }
+      },
+      {
+        "name": "summarize needs author",
+        "tool": "oracle_session_summarize",
+        "input": {
+          "sessionId": "s",
+          "summary": "x"
+        },
+        "answer": {
+          "isError": true,
+          "text": "{\n  \"success\": false,\n  \"error\": \"oracle_session_summarize requires author — name your model or agent. Provenance is not inferable here.\"\n}"
+        }
+      },
+      {
+        "name": "summarize written",
+        "tool": "oracle_session_summarize",
+        "input": {
+          "sessionId": "t-1",
+          "summary": "A durable summary.",
+          "author": "claude-sonnet-5"
+        },
+        "loose": true,
+        "answer": {
+          "isError": false,
+          "text": "{\n  \"success\": true,\n  \"sessionId\": \"t-1\",\n  \"author\": \"claude-sonnet-5\",\n  \"documentId\": \"session-summary_t-1\",\n  \"sourceFile\": \"ψ/memory/session-summaries/t-1.md\",\n  \"tenantId\": \"default\"\n}"
+        }
+      },
+      {
+        "name": "summarize twice says supersede",
+        "tool": "oracle_session_summarize",
+        "input": {
+          "sessionId": "t-1",
+          "summary": "Second.",
+          "author": "b"
+        },
+        "answer": {
+          "isError": true,
+          "text": "{\n  \"success\": false,\n  \"sessionId\": \"t-1\",\n  \"error\": \"A summary already exists for session t-1.\",\n  \"hint\": \"Replacing a summary is a supersession, not an overwrite — supersede the existing document with arra_supersede so the previous summary stays readable.\"\n}"
+        }
+      }
+    ]
+  },
+  "absent": {
+    "http": [
+      {
+        "name": "status",
+        "method": "GET",
+        "path": "/api/lens/status",
+        "answer": {
+          "status": 200,
+          "contentType": "application/json",
+          "json": {
+            "success": true,
+            "data": {
+              "available": false,
+              "path": "<ROOT>/absent.db",
+              "reason": "No session corpus at <ROOT>/absent.db. Produce one with `just export-turso` in jsonl-lens, or set ORACLE_LENS_DB."
+            },
+            "available": false,
+            "path": "<ROOT>/absent.db",
+            "reason": "No session corpus at <ROOT>/absent.db. Produce one with `just export-turso` in jsonl-lens, or set ORACLE_LENS_DB."
+          }
+        }
+      },
+      {
+        "name": "search missing q",
+        "method": "GET",
+        "path": "/api/lens/search",
+        "answer": {
+          "status": 400,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Missing required query parameter: q"
+          }
+        }
+      },
+      {
+        "name": "search blank q",
+        "method": "GET",
+        "path": "/api/lens/search?q=%20%20",
+        "answer": {
+          "status": 400,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Missing required query parameter: q"
+          }
+        }
+      },
+      {
+        "name": "search colon",
+        "method": "GET",
+        "path": "/api/lens/search?q=db:push",
+        "answer": {
+          "status": 503,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Session corpus is not available on this host.",
+            "available": false,
+            "hint": "Set ORACLE_LENS_DB, or run `just export-turso` in jsonl-lens to build /opt/data/.lens/all.db"
+          }
+        }
+      },
+      {
+        "name": "search underscore is literal",
+        "method": "GET",
+        "path": "/api/lens/search?q=file_path",
+        "answer": {
+          "status": 503,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Session corpus is not available on this host.",
+            "available": false,
+            "hint": "Set ORACLE_LENS_DB, or run `just export-turso` in jsonl-lens to build /opt/data/.lens/all.db"
+          }
+        }
+      },
+      {
+        "name": "search underscore is not a wildcard",
+        "method": "GET",
+        "path": "/api/lens/search?q=db_push",
+        "answer": {
+          "status": 503,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Session corpus is not available on this host.",
+            "available": false,
+            "hint": "Set ORACLE_LENS_DB, or run `just export-turso` in jsonl-lens to build /opt/data/.lens/all.db"
+          }
+        }
+      },
+      {
+        "name": "search percent is not a wildcard",
+        "method": "GET",
+        "path": "/api/lens/search?q=d%25h",
+        "answer": {
+          "status": 503,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Session corpus is not available on this host.",
+            "available": false,
+            "hint": "Set ORACLE_LENS_DB, or run `just export-turso` in jsonl-lens to build /opt/data/.lens/all.db"
+          }
+        }
+      },
+      {
+        "name": "search percent is literal",
+        "method": "GET",
+        "path": "/api/lens/search?q=100%25",
+        "answer": {
+          "status": 503,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Session corpus is not available on this host.",
+            "available": false,
+            "hint": "Set ORACLE_LENS_DB, or run `just export-turso` in jsonl-lens to build /opt/data/.lens/all.db"
+          }
+        }
+      },
+      {
+        "name": "search thai",
+        "method": "GET",
+        "path": "/api/lens/search?q=%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B8%E0%B8%A1",
+        "answer": {
+          "status": 503,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Session corpus is not available on this host.",
+            "available": false,
+            "hint": "Set ORACLE_LENS_DB, or run `just export-turso` in jsonl-lens to build /opt/data/.lens/all.db"
+          }
+        }
+      },
+      {
+        "name": "search tools included",
+        "method": "GET",
+        "path": "/api/lens/search?q=file_path&includeTools=true",
+        "answer": {
+          "status": 503,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Session corpus is not available on this host.",
+            "available": false,
+            "hint": "Set ORACLE_LENS_DB, or run `just export-turso` in jsonl-lens to build /opt/data/.lens/all.db"
+          }
+        }
+      },
+      {
+        "name": "search project and limit",
+        "method": "GET",
+        "path": "/api/lens/search?q=db&project=Soul-Brews-Studio%2Farra-oracle-v3&limit=1",
+        "answer": {
+          "status": 503,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Session corpus is not available on this host.",
+            "available": false,
+            "hint": "Set ORACLE_LENS_DB, or run `just export-turso` in jsonl-lens to build /opt/data/.lens/all.db"
+          }
+        }
+      },
+      {
+        "name": "search repeated q: the last one wins",
+        "method": "GET",
+        "path": "/api/lens/search?q=a&q=b",
+        "answer": {
+          "status": 503,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Session corpus is not available on this host.",
+            "available": false,
+            "hint": "Set ORACLE_LENS_DB, or run `just export-turso` in jsonl-lens to build /opt/data/.lens/all.db"
+          }
+        }
+      },
+      {
+        "name": "sessions",
+        "method": "GET",
+        "path": "/api/lens/sessions",
+        "answer": {
+          "status": 503,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Session corpus is not available on this host.",
+            "available": false,
+            "hint": "Set ORACLE_LENS_DB, or run `just export-turso` in jsonl-lens to build /opt/data/.lens/all.db"
+          }
+        }
+      },
+      {
+        "name": "sessions project and limit",
+        "method": "GET",
+        "path": "/api/lens/sessions?project=Soul-Brews-Studio%2Farra-oracle-v3&limit=1",
+        "answer": {
+          "status": 503,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Session corpus is not available on this host.",
+            "available": false,
+            "hint": "Set ORACLE_LENS_DB, or run `just export-turso` in jsonl-lens to build /opt/data/.lens/all.db"
+          }
+        }
+      },
+      {
+        "name": "sessions since",
+        "method": "GET",
+        "path": "/api/lens/sessions?since=2026-12-02",
+        "answer": {
+          "status": 503,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Session corpus is not available on this host.",
+            "available": false,
+            "hint": "Set ORACLE_LENS_DB, or run `just export-turso` in jsonl-lens to build /opt/data/.lens/all.db"
+          }
+        }
+      },
+      {
+        "name": "session with summary",
+        "method": "GET",
+        "path": "/api/lens/sessions/s-alpha",
+        "answer": {
+          "status": 503,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Session corpus is not available on this host.",
+            "available": false,
+            "hint": "Set ORACLE_LENS_DB, or run `just export-turso` in jsonl-lens to build /opt/data/.lens/all.db"
+          }
+        }
+      },
+      {
+        "name": "session paged with tools",
+        "method": "GET",
+        "path": "/api/lens/sessions/s-alpha?includeTools=true&limit=2&offset=1",
+        "answer": {
+          "status": 503,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Session corpus is not available on this host.",
+            "available": false,
+            "hint": "Set ORACLE_LENS_DB, or run `just export-turso` in jsonl-lens to build /opt/data/.lens/all.db"
+          }
+        }
+      },
+      {
+        "name": "session with a superseded tenant summary",
+        "method": "GET",
+        "path": "/api/lens/sessions/s-beta",
+        "answer": {
+          "status": 503,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Session corpus is not available on this host.",
+            "available": false,
+            "hint": "Set ORACLE_LENS_DB, or run `just export-turso` in jsonl-lens to build /opt/data/.lens/all.db"
+          }
+        }
+      },
+      {
+        "name": "session without summary",
+        "method": "GET",
+        "path": "/api/lens/sessions/s-gamma",
+        "answer": {
+          "status": 503,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Session corpus is not available on this host.",
+            "available": false,
+            "hint": "Set ORACLE_LENS_DB, or run `just export-turso` in jsonl-lens to build /opt/data/.lens/all.db"
+          }
+        }
+      },
+      {
+        "name": "session unknown",
+        "method": "GET",
+        "path": "/api/lens/sessions/nope",
+        "answer": {
+          "status": 503,
+          "contentType": "application/json",
+          "json": {
+            "success": false,
+            "error": "Session corpus is not available on this host.",
+            "available": false,
+            "hint": "Set ORACLE_LENS_DB, or run `just export-turso` in jsonl-lens to build /opt/data/.lens/all.db"
+          }
+        }
+      }
+    ],
+    "tools": [
+      {
+        "name": "list",
+        "tool": "oracle_session_list",
+        "input": {},
+        "answer": {
+          "isError": true,
+          "text": "{\n  \"success\": false,\n  \"available\": false,\n  \"path\": \"<ROOT>/absent.db\",\n  \"reason\": \"No session corpus at <ROOT>/absent.db. Produce one with `just export-turso` in jsonl-lens, or set ORACLE_LENS_DB.\"\n}"
+        }
+      },
+      {
+        "name": "list limited",
+        "tool": "oracle_session_list",
+        "input": {
+          "limit": 1,
+          "project": "Soul-Brews-Studio/arra-oracle-v3"
+        },
+        "answer": {
+          "isError": true,
+          "text": "{\n  \"success\": false,\n  \"available\": false,\n  \"path\": \"<ROOT>/absent.db\",\n  \"reason\": \"No session corpus at <ROOT>/absent.db. Produce one with `just export-turso` in jsonl-lens, or set ORACLE_LENS_DB.\"\n}"
+        }
+      },
+      {
+        "name": "get needs sessionId",
+        "tool": "oracle_session_get",
+        "input": {},
+        "answer": {
+          "isError": true,
+          "text": "{\n  \"success\": false,\n  \"error\": \"oracle_session_get requires sessionId\"\n}"
+        }
+      },
+      {
+        "name": "get",
+        "tool": "oracle_session_get",
+        "input": {
+          "sessionId": "s-alpha"
+        },
+        "answer": {
+          "isError": true,
+          "text": "{\n  \"success\": false,\n  \"available\": false,\n  \"path\": \"<ROOT>/absent.db\",\n  \"reason\": \"No session corpus at <ROOT>/absent.db. Produce one with `just export-turso` in jsonl-lens, or set ORACLE_LENS_DB.\"\n}"
+        }
+      },
+      {
+        "name": "get paged with tools",
+        "tool": "oracle_session_get",
+        "input": {
+          "sessionId": " s-alpha ",
+          "includeTools": true,
+          "limit": 2,
+          "offset": 1
+        },
+        "answer": {
+          "isError": true,
+          "text": "{\n  \"success\": false,\n  \"available\": false,\n  \"path\": \"<ROOT>/absent.db\",\n  \"reason\": \"No session corpus at <ROOT>/absent.db. Produce one with `just export-turso` in jsonl-lens, or set ORACLE_LENS_DB.\"\n}"
+        }
+      },
+      {
+        "name": "search needs query",
+        "tool": "oracle_session_search",
+        "input": {},
+        "answer": {
+          "isError": true,
+          "text": "{\n  \"success\": false,\n  \"error\": \"oracle_session_search requires query\"\n}"
+        }
+      },
+      {
+        "name": "search",
+        "tool": "oracle_session_search",
+        "input": {
+          "query": "supersede"
+        },
+        "answer": {
+          "isError": true,
+          "text": "{\n  \"success\": false,\n  \"available\": false,\n  \"path\": \"<ROOT>/absent.db\",\n  \"reason\": \"No session corpus at <ROOT>/absent.db. Produce one with `just export-turso` in jsonl-lens, or set ORACLE_LENS_DB.\"\n}"
+        }
+      },
+      {
+        "name": "search tools included",
+        "tool": "oracle_session_search",
+        "input": {
+          "query": "file_path",
+          "includeTools": true
+        },
+        "answer": {
+          "isError": true,
+          "text": "{\n  \"success\": false,\n  \"available\": false,\n  \"path\": \"<ROOT>/absent.db\",\n  \"reason\": \"No session corpus at <ROOT>/absent.db. Produce one with `just export-turso` in jsonl-lens, or set ORACLE_LENS_DB.\"\n}"
+        }
+      },
+      {
+        "name": "search window",
+        "tool": "oracle_session_search",
+        "input": {
+          "query": "supersede",
+          "from": "2026-12-02T08:00:03.000Z",
+          "to": "2026-12-02T09:00:00.000Z"
+        },
+        "answer": {
+          "isError": true,
+          "text": "{\n  \"success\": false,\n  \"available\": false,\n  \"path\": \"<ROOT>/absent.db\",\n  \"reason\": \"No session corpus at <ROOT>/absent.db. Produce one with `just export-turso` in jsonl-lens, or set ORACLE_LENS_DB.\"\n}"
+        }
+      },
+      {
+        "name": "search no hit",
+        "tool": "oracle_session_search",
+        "input": {
+          "query": "zzz-no-such-text"
+        },
+        "answer": {
+          "isError": true,
+          "text": "{\n  \"success\": false,\n  \"available\": false,\n  \"path\": \"<ROOT>/absent.db\",\n  \"reason\": \"No session corpus at <ROOT>/absent.db. Produce one with `just export-turso` in jsonl-lens, or set ORACLE_LENS_DB.\"\n}"
+        }
+      }
+    ]
+  }
+}
