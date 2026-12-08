@@ -1,6 +1,6 @@
 // What the recorder asks core and what the parity test asks the plugin. `loose` marks an answer that must match in
-// status and error text only: the 201 of a summary (its ids and file differ on purpose, see PHASE-B.md) and Elysia's
-// own 422 validation dump (its `details` text is the framework's, not ours).
+// status and error text only: Elysia's own 422 validation dump (its `details` text, with a correlation id, is the
+// framework's, not ours). A written summary is exact: id, file and tenant are core's (sdk 0.2.3 `learn` identity).
 export interface HttpCase { name: string; method: 'GET' | 'POST'; path: string; body?: unknown; loose?: boolean }
 export interface ToolCase { name: string; tool: string; input: Record<string, unknown>; loose?: boolean }
 
@@ -31,7 +31,7 @@ export const HTTP_CASES: HttpCase[] = [
   { name: 'summary invalid session id', method: 'POST', path: '/api/session/---/summary', body: { summary: 'valid' } },
   { name: 'summary body missing summary is 422', method: 'POST', path: '/api/session/w-1/summary', body: {}, loose: true },
   { name: 'summary oracle of the wrong type is 422', method: 'POST', path: '/api/session/w-1/summary', body: { summary: 's', oracle: 5 }, loose: true },
-  { name: 'summary written', method: 'POST', path: '/api/session/w-1/summary', body: { summary: 'First line.\n\nMore.', oracle: 'codex bot' }, loose: true },
+  { name: 'summary written', method: 'POST', path: '/api/session/w-1/summary', body: { summary: 'First line.\n\nMore.', oracle: 'codex bot' } },
   { name: 'summary twice is 409', method: 'POST', path: '/api/session/w-1/summary', body: { summary: 'Again.' } },
 ];
 
@@ -49,7 +49,7 @@ export const TOOL_CASES: ToolCase[] = [
   { name: 'summarize needs sessionId', tool: 'oracle_session_summarize', input: { summary: 'x', author: 'a' } },
   { name: 'summarize needs summary', tool: 'oracle_session_summarize', input: { sessionId: 's', author: 'a' } },
   { name: 'summarize needs author', tool: 'oracle_session_summarize', input: { sessionId: 's', summary: 'x' } },
-  { name: 'summarize written', tool: 'oracle_session_summarize', input: { sessionId: 't-1', summary: 'A durable summary.', author: 'claude-sonnet-5' }, loose: true },
+  { name: 'summarize written', tool: 'oracle_session_summarize', input: { sessionId: 't-1', summary: 'A durable summary.', author: 'claude-sonnet-5' } },
   { name: 'summarize twice says supersede', tool: 'oracle_session_summarize', input: { sessionId: 't-1', summary: 'Second.', author: 'b' } },
 ];
 

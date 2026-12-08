@@ -27,7 +27,7 @@ const tool = async (input: Record<string, unknown>) => {
 };
 
 describe('the write goes through host.documents.learn', () => {
-  test('one learn call carries the summary text, who claimed it, and the concepts that identify the session', async () => {
+  test('one learn call carries the summary text, who claimed it, the concepts, and core\'s identity (id, file, created_by)', async () => {
     const before = fake.learned.length;
     const { status, json } = await post(' ../codex session/// ', { summary: '\n  Stored first line.  \n\nDetails kept.  \n', oracle: ' codex bot ' });
     expect(status).toBe(201);
@@ -36,8 +36,12 @@ describe('the write goes through host.documents.learn', () => {
       pattern: 'Stored first line.  \n\nDetails kept.',
       source: 'session-summary from codex bot',
       concepts: ['session-summary', 'session-codex-session', 'oracle-codex-bot'],
+      id: 'session-summary_codex-session',
+      sourceFile: 'ψ/memory/session-summaries/codex-session.md',
+      createdBy: 'session_summary',
     });
-    expect(json.data).toEqual({ ok: true, source_file: expect.stringContaining(fake.root), learning_id: expect.stringMatching(/^learning_/), tenant_id: 'default' });
+    // what core answered: the id and the repo-relative file, not what `learn` returned (an absolute path)
+    expect(json.data).toEqual({ ok: true, source_file: 'ψ/memory/session-summaries/codex-session.md', learning_id: 'session-summary_codex-session', tenant_id: 'default' });
   });
 
   test('an unattributed summary says only `session-summary`, and gets no oracle concept', async () => {
@@ -80,12 +84,38 @@ describe('what is refused, in core\'s words', () => {
   });
 });
 
+describe('tenants: a summary is written under, and found in, the active tenant', () => {
+  const acme = fakeHost({ tenant: 'acme', seed: false });
+  const acmeCtx = { host: acme.host, config };
+  afterAll(() => rmSync(acme.root, { recursive: true, force: true }));
+
+  test('the id and file carry the tenant segment, and the row is the tenant\'s (core: session-summary_<tenant>_<session>)', async () => {
+    const res = await summarizeRoute({ params: { id: 'tn-1' }, body: { summary: 'Acme summary.', oracle: 'rex' }, ...acmeCtx });
+    expect(res.status).toBe(201);
+    expect((await res.json() as any).data).toEqual({ ok: true, source_file: 'ψ/memory/session-summaries/acme/tn-1.md', learning_id: 'session-summary_acme_tn-1', tenant_id: 'acme' });
+    expect(acme.learned.at(-1)).toMatchObject({ id: 'session-summary_acme_tn-1', sourceFile: 'ψ/memory/session-summaries/acme/tn-1.md', createdBy: 'session_summary' });
+    expect(acme.db.query('SELECT tenant_id, created_by FROM oracle_documents WHERE id = ?').get('session-summary_acme_tn-1')).toEqual({ tenant_id: 'acme', created_by: 'session_summary' });
+  });
+
+  test('the 409 sees the tenant\'s own summary (the phase A gap: it landed in `default` and was invisible here)', async () => {
+    const again = await summarizeRoute({ params: { id: 'tn-1' }, body: { summary: 'Twice.' }, ...acmeCtx });
+    expect([again.status, (await again.json() as any).error]).toEqual([409, 'Session summary already exists']);
+  });
+
+  test('another tenant may still summarise the same session: it does not see this tenant\'s row', async () => {
+    const zeta = { ...acme.host, tenant: { id: () => 'zeta', where: (alias = 'd') => ({ clause: `AND ${alias}.tenant_id = ?`, params: ['zeta'] }) } };
+    const res = await summarizeRoute({ params: { id: 'tn-1' }, body: { summary: 'Zeta.' }, host: zeta, config });
+    expect(res.status).toBe(201);
+    expect((await res.json() as any).data).toMatchObject({ learning_id: 'session-summary_zeta_tn-1', tenant_id: 'zeta' });
+  });
+});
+
 describe('oracle_session_summarize', () => {
   test('returns the document it created, and refuses an unattributed summary', async () => {
     const ok = await tool({ sessionId: 'tool-1', summary: 'A durable summary.', author: 'claude-sonnet-5' });
     expect(ok.isError).toBe(false);
     expect(ok.body).toMatchObject({ success: true, sessionId: 'tool-1', author: 'claude-sonnet-5', tenantId: 'default' });
-    expect(ok.body.documentId).toMatch(/^learning_/);
+    expect(ok.body).toMatchObject({ documentId: 'session-summary_tool-1', sourceFile: 'ψ/memory/session-summaries/tool-1.md' });
     const anon = await tool({ sessionId: 'tool-2', summary: 'Who wrote this?' });
     expect(anon.isError).toBe(true);
     expect(anon.body.error).toContain('author');
@@ -106,7 +136,7 @@ describe('a summary written through the plugin is read back by the plugin', () =
     const body = (await res.json() as any).data;
     const gamma = body.sessions.find((s: any) => s.id === 's-gamma');
     expect(gamma.summary).toMatchObject({ sessionId: 's-gamma', author: 'claude-opus-5', superseded: false, supersededBy: null });
-    expect(gamma.summary.documentId).toMatch(/^learning_/);
+    expect(gamma.summary).toMatchObject({ documentId: 'session-summary_s-gamma', sourceFile: 'ψ/memory/session-summaries/s-gamma.md' });
     expect(body.summarized).toBe(3); // s-alpha and s-beta from core, s-gamma from the plugin
   });
 

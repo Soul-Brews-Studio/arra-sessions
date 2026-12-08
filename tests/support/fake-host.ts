@@ -1,11 +1,12 @@
 // A stand-in for `ctx.host` with the same shape as arra's (docs/sdk/plugin-sdk.d.ts) and the same behaviour where the
 // plugin depends on it: db reads a real SQLite table with core's column names, documents.get reads the file a row points
-// at, documents.learn writes a file and a row the way core's oracle_learn does (id `learning_<date>_<slug>`,
-// created_by 'oracle_learn', no tenant_id). The real thing is exercised by tests/parity.test.ts (needs ARRA_DIR).
+// at, documents.learn writes a file and a row the way core's handleLearn does with sdk 0.2.3: the active tenant,
+// `{ id, sourceFile, createdBy }` when given, else `learning_<date>_<slug>` / created_by 'oracle_learn'; a taken id or
+// file throws `File already exists: <name>`. The real thing is exercised by tests/parity.test.ts (needs ARRA_DIR).
 import { Database } from 'bun:sqlite';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import type { SessionsHost } from '../../ss-host.ts';
 import { SUMMARY_DOCS } from './seed-data.ts';
 
@@ -47,14 +48,15 @@ export function fakeHost(opts: { tenant?: string; seed?: boolean } = {}): Fake {
       },
       async learn(input) {
         learned.push(input);
-        const id = `learning_2026-12-08_${learned.length}-${input.pattern.slice(0, 12).toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-        const file = `ψ/memory/learnings/${id}.md`;
+        const id = input.id ?? `learning_2026-12-08_${learned.length}-${input.pattern.slice(0, 12).toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+        const file = input.sourceFile ?? `ψ/memory/learnings/${id}.md`;
+        if (db.query('SELECT 1 FROM oracle_documents WHERE id = ?').get(id) || existsSync(join(root, file))) throw new Error(`File already exists: ${basename(file)}`);
         const source = input.source ?? 'Oracle Learn';
         const body = ['---', `id: ${id}`, `source: ${source}`, '---', '', `# ${input.pattern.split('\n')[0]}`, '', input.pattern, '', '---', '*Added via Oracle Learn*', ''].join('\n');
         mkdirSync(dirname(join(root, file)), { recursive: true });
         writeFileSync(join(root, file), body);
-        insert({ $id: id, $tenant_id: 'default', $source_file: file, $concepts: JSON.stringify(input.concepts ?? []), $created_at: 1780001000000 + learned.length,
-          $superseded_by: null, $superseded_at: null, $superseded_reason: null, $created_by: 'oracle_learn' });
+        insert({ $id: id, $tenant_id: tenant ?? 'default', $source_file: file, $concepts: JSON.stringify(input.concepts ?? []), $created_at: 1780001000000 + learned.length,
+          $superseded_by: null, $superseded_at: null, $superseded_reason: null, $created_by: input.createdBy ?? 'oracle_learn' });
         return { success: true, file: join(root, file), id, embedding: 'skipped' };
       },
     },

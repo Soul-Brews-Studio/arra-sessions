@@ -11,6 +11,6 @@ export interface SessionsHost {
   };
   documents: {
     get(id: string): Promise<unknown>;
-    learn(input: { pattern: string; source?: string; concepts?: string[]; project?: string }): Promise<unknown>;
+    learn(input: { pattern: string; source?: string; concepts?: string[]; project?: string; id?: string; sourceFile?: string; createdBy?: string }): Promise<unknown>;
   };
 }

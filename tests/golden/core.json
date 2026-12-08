@@ -1148,7 +1148,7 @@
             "code": 422,
             "details": {
               "message": "{\n  \"type\": \"validation\",\n  \"on\": \"body\",\n  \"property\": \"/summary\",\n  \"message\": \"Expected string\",\n  \"summary\": \"Expected property 'summary' to be string but found: undefined\",\n  \"expected\": {\n    \"summary\": \"\"\n  },\n  \"found\": {},\n  \"errors\": [\n    {\n      \"type\": 54,\n      \"schema\": {\n        \"type\": \"string\"\n      },\n      \"path\": \"/summary\",\n      \"message\": \"Expected string\",\n      \"errors\": [],\n      \"summary\": \"Expected property 'summary' to be string but found: undefined\"\n    }\n  ]\n}",
-              "correlationId": "a04b33ee-3f9a-4835-9898-187e6bd5829f"
+              "correlationId": "2143dc71-bf62-4917-a205-a666a80226b9"
             }
           }
         }
@@ -1171,7 +1171,7 @@
             "code": 422,
             "details": {
               "message": "{\n  \"type\": \"validation\",\n  \"on\": \"body\",\n  \"property\": \"/oracle\",\n  \"message\": \"Expected string\",\n  \"summary\": \"Expected property 'oracle' to be string but found: 5\",\n  \"expected\": {\n    \"summary\": \"\"\n  },\n  \"found\": {\n    \"summary\": \"s\",\n    \"oracle\": 5\n  },\n  \"errors\": [\n    {\n      \"type\": 54,\n      \"schema\": {\n        \"type\": \"string\"\n      },\n      \"path\": \"/oracle\",\n      \"value\": 5,\n      \"message\": \"Expected string\",\n      \"errors\": [],\n      \"summary\": \"Expected property 'oracle' to be string but found: 5\"\n    }\n  ]\n}",
-              "correlationId": "4136efd7-8814-4249-93ef-fed5be884641"
+              "correlationId": "1967eb1f-d170-4482-9634-4e18a93b3290"
             }
           }
         }
@@ -1184,7 +1184,6 @@
           "summary": "First line.\n\nMore.",
           "oracle": "codex bot"
         },
-        "loose": true,
         "answer": {
           "status": 201,
           "contentType": "application/json",
@@ -1376,7 +1375,6 @@
           "summary": "A durable summary.",
           "author": "claude-sonnet-5"
         },
-        "loose": true,
         "answer": {
           "isError": false,
           "text": "{\n  \"success\": true,\n  \"sessionId\": \"t-1\",\n  \"author\": \"claude-sonnet-5\",\n  \"documentId\": \"session-summary_t-1\",\n  \"sourceFile\": \"ψ/memory/session-summaries/t-1.md\",\n  \"tenantId\": \"default\"\n}"

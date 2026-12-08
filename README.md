@@ -10,7 +10,7 @@ maw plugin install Soul-Brews-Studio/arra-sessions
 
 Update: `maw plugin update sessions`
 
-The plugin is named `sessions`, like the built-in it replaces, so a saved on/off and its settings carry over. It reads core's `oracle_documents` through `ctx.host` and owns no table.
+The plugin is named `sessions`, like the built-in it replaces, so a saved on/off and its settings carry over. It reads core's `oracle_documents` through `ctx.host` and owns no table. It needs arra with sdk 0.2.3 (`host.documents.learn` with an identity).
 
 ## Quick start
 
@@ -52,7 +52,9 @@ Without a corpus every route answers 503 `available:false` with a hint, and ever
 ## Notes
 
 - A summary is an ordinary `oracle_documents` row. The plugin hands it to `host.documents.learn` and never writes a core table; its `host.db` is read-only.
-- Differences from the built-in, all in the write path (see `PHASE-B.md`): the document id is `learning_<date>_<slug>`, not `session-summary_<session>`; it lives in `ψ/memory/learnings/`, not `ψ/memory/session-summaries/`; `created_by` is `oracle_learn`. The session is carried in the concepts `session-summary` and `session-<id>`. Summaries core wrote earlier are still found.
+- A summary has core's identity: id `session-summary_<session>` (`session-summary_<tenant>_<session>` under a tenant), file `ψ/memory/session-summaries/[<tenant>/]<session>.md`, `created_by` `session_summary`, written under the active tenant. The 201 body and the tool answer are core's, byte for byte (`tests/golden/core.json`). This needs sdk 0.2.3: `host.documents.learn` takes `{ id, sourceFile, createdBy }` there.
+- What a summary still does differently from core's, all of it `learn`'s own behaviour (pinned in `tests/differences.test.ts`): the file footer is `*Added via Oracle Learn*` (core: `*Added via session auto-summary*`); the FTS row holds the body, not the frontmatter; the vector is embedded or queued (core wrote none); `project` is filled from the server's repo root when it sits in a ghq tree (core left it empty); no `learn_log` row, entity links or pointer index rows are written at once (core wrote all three; the backfill workers add the links and pointers later).
+- Summaries an earlier build of this plugin wrote as `learning_<date>_<slug>` are still found, by their concepts.
 - Corpus timestamps are +7h and labelled UTC upstream (jsonl-lens#1); the payload says so in `note` and nothing is corrected.
 - The corpus scan can take seconds: search has a 25 s limit (`timeoutMs`), the HTTP cap is 30 s.
 - Plugin MCP tools are not served over arra's Streamable HTTP endpoint; the Cloudflare worker reaches the same data through the routes above.

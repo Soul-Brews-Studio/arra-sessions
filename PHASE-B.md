@@ -7,7 +7,7 @@ to swap out, so there is no shim work on the plugin side: only the decisions in 
 
 ## A. Decisions and blockers (read before touching core)
 
-1. **BLOCKER (owner decision): the summary write cannot keep core's identity.** `host.documents.learn` accepts
+1. **RESOLVED by option (b) (sdk 0.2.3, `learn` takes `{ id, sourceFile, createdBy }` and writes the active tenant); the text below is the record of the question. What is left is listed in README.md and pinned in `tests/differences.test.ts`.** ~~BLOCKER (owner decision): the summary write cannot keep core's identity.~~ `host.documents.learn` accepts
    `{ pattern, source, concepts, project }` only (`docs/sdk/plugin-sdk.d.ts`, `src/plugins/sdk/documents.ts:56-62`), and
    `handleLearn` (`src/tools/learn.ts:201-257`) chooses the id (`learning_<date>_<slug>`), the file
    (`ψ/memory/learnings/` or the vault), `created_by: 'oracle_learn'`, writes no `tenant_id`, and embeds the vector.

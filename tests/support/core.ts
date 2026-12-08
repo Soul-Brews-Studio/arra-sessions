@@ -33,7 +33,7 @@ export async function bootCore(opts: { dirs: string[]; disableSessions: boolean 
   const app = createApp({ unifiedPlugins: runtime });
   const clean = (text: string) => text.split(root).join('<ROOT>');
   return {
-    root, lens, runtime, app,
+    root, lens, runtime, app, sqlite: dbMod.sqlite as import('bun:sqlite').Database,
     clean,
     async http(c: HttpCase): Promise<Answer> {
       const init: RequestInit = { method: c.method, ...(c.body === undefined ? {} : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(c.body) }) };
